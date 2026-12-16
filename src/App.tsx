@@ -1,19 +1,13 @@
 import { useState } from 'react'
 import useLocalStorage from './useLocalStorage'
+import AddTodo from './components/AddTodo'
+import TodoList from './components/TodoList'
+import type { Task } from './types'
 import './App.css'
 
-type Task = {
-  id: number
-  title: string
-  completed: boolean
-}
-
 function App() {
-// Menyimpan daftar tugas ke Local Storage
-const [tasks, setTasks] = useLocalStorage<Task[]>('todo-tasks', [])
-
-  // Menyimpan teks input
-  const [newTask, setNewTask] = useState('')
+  // Menyimpan daftar tugas ke Local Storage
+  const [tasks, setTasks] = useLocalStorage<Task[]>('todo-tasks', [])
 
   // Menyimpan pilihan filter
   const [filter, setFilter] = useState<
@@ -21,19 +15,14 @@ const [tasks, setTasks] = useLocalStorage<Task[]>('todo-tasks', [])
   >('all')
 
   // Menambahkan tugas
-  const handleAddTask = () => {
-    const trimmedTask = newTask.trim()
-
-    if (trimmedTask === '') return
-
+  const handleAddTask = (title: string) => {
     const task: Task = {
       id: Date.now(),
-      title: trimmedTask,
+      title,
       completed: false,
     }
 
     setTasks([...tasks, task])
-    setNewTask('')
   }
 
   // Menghapus tugas
@@ -70,21 +59,7 @@ const [tasks, setTasks] = useLocalStorage<Task[]>('todo-tasks', [])
         <h2>Daftar Tugas</h2>
 
         {/* Input tugas */}
-        <div className="todo-input">
-          <input
-            type="text"
-            placeholder="Tulis tugas baru..."
-            value={newTask}
-            onChange={(event) => setNewTask(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') handleAddTask()
-            }}
-          />
-
-          <button onClick={handleAddTask}>
-            Tambah
-          </button>
-        </div>
+        <AddTodo onAdd={handleAddTask} />
 
         {/* Filter tugas */}
         <div className="todo-filter">
@@ -118,31 +93,11 @@ const [tasks, setTasks] = useLocalStorage<Task[]>('todo-tasks', [])
               : 'Tidak ada tugas pada kategori ini.'}
           </p>
         ) : (
-          <ul className="todo-list">
-            {filteredTasks.map((task) => (
-              <li
-                key={task.id}
-                className={task.completed ? 'completed' : ''}
-              >
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={task.completed}
-                    onChange={() => handleToggleTask(task.id)}
-                  />
-
-                  <span>{task.title}</span>
-                </label>
-
-                <button
-                  className="delete-button"
-                  onClick={() => handleDeleteTask(task.id)}
-                >
-                  Hapus
-                </button>
-              </li>
-            ))}
-          </ul>
+          <TodoList
+            tasks={filteredTasks}
+            onToggle={handleToggleTask}
+            onDelete={handleDeleteTask}
+          />
         )}
 
         <p className="task-count">
