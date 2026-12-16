@@ -1,0 +1,300 @@
+/* ==============================
+   PENGATURAN DASAR
+============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff, #f3e8ff);
+  min-height: 100vh;
+  color: #333;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ==============================
+   CONTAINER UTAMA
+============================== */
+
+.todo-container {
+  min-height: 100vh;
+  padding: 70px 20px;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.todo-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.todo-header h1 {
+  color: #4338ca;
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.todo-header p {
+  color: #64748b;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   KARTU DAFTAR TUGAS
+============================== */
+
+.todo-card {
+  max-width: 780px;
+  width: 100%;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(79, 70, 229, 0.12);
+}
+
+.todo-card h2 {
+  color: #312e81;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* ==============================
+   INPUT DAN TOMBOL TAMBAH
+============================== */
+
+.todo-input {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.todo-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #d1d5e8;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.todo-input input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.todo-input button {
+  padding: 15px 28px;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.todo-input button:hover {
+  background: linear-gradient(135deg, #4f46e5, #6d28d9);
+  transform: translateY(-2px);
+}
+
+/* ==============================
+   FILTER TUGAS
+============================== */
+
+.todo-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+  margin-bottom: 22px;
+}
+
+.todo-filter button {
+  padding: 10px 16px;
+  background: #f5f3ff;
+  color: #5b50b5;
+  border: 1px solid #ddd6fe;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.todo-filter button:hover {
+  background: #e9e5ff;
+}
+
+.todo-filter button.active {
+  background: #625ee8;
+  color: white;
+  border-color: #625ee8;
+}
+
+/* ==============================
+   DAFTAR TUGAS
+============================== */
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f5f3ff;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e9e5ff;
+  border-radius: 12px;
+  color: #3730a3;
+  transition: 0.3s;
+}
+
+.todo-list li:hover {
+  background: #eeebff;
+  transform: translateY(-2px);
+}
+
+.todo-list li label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.todo-list li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #625ee8;
+  cursor: pointer;
+}
+
+.todo-list li span {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   TUGAS SELESAI / TULISAN CORET
+============================== */
+
+.todo-list li.completed span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* ==============================
+   TOMBOL HAPUS
+============================== */
+
+.delete-button {
+  background: #ff6b81;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-button:hover {
+  background: #e94f68;
+  transform: scale(1.04);
+}
+
+/* ==============================
+   PESAN KETIKA KOSONG
+============================== */
+
+.empty-message {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 16px;
+  margin: 35px 0 20px;
+}
+
+/* ==============================
+   JUMLAH TUGAS
+============================== */
+
+.task-count {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+  color: #7c7c9a;
+  font-size: 14px;
+  text-align: right;
+}
+
+/* ==============================
+   RESPONSIVE UNTUK HP
+============================== */
+
+@media (max-width: 600px) {
+  .todo-container {
+    padding: 40px 15px;
+  }
+
+  .todo-header h1 {
+    font-size: 30px;
+  }
+
+  .todo-header p {
+    font-size: 15px;
+  }
+
+  .todo-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .todo-card h2 {
+    font-size: 23px;
+  }
+
+  .todo-input {
+    flex-direction: column;
+  }
+
+  .todo-input button {
+    width: 100%;
+  }
+
+  .todo-list li {
+    padding: 12px;
+  }
+
+  .todo-list li span {
+    font-size: 14px;
+  }
+
+  .todo-filter button {
+    font-size: 12px;
+    padding: 9px 11px;
+  }
+}
